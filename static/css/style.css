@@ -337,6 +337,9 @@ a:hover { color: var(--color-link-hover); }
   .terms-cloud { padding: 20px var(--margin-desktop) 10px; }
 }
 
+/* Paragraphs already supply their own responsive gutters. */
+.post-content p img { max-width: 100%; }
+
 /* About page illustration and listening companion */
 .about-scene {
   margin: 0 clamp(16px, 4vw, 42px) 2.4rem;

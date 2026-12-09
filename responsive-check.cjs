@@ -33,6 +33,8 @@ const sizes = [[320,568],[390,844],[568,320],[768,1024],[1024,768],[1440,900],[1
      if(nav.some(el=>el.getBoundingClientRect().width===0||el.getBoundingClientRect().right>w+1))result.push('navigation clipped');
      for(const el of document.querySelectorAll('.post-content img')) {
       if (el.naturalWidth && visible(el)) {
+       const parent=el.parentElement;
+       if (parent.tagName==='P' && el.naturalWidth>=parent.clientWidth && el.clientWidth+2<parent.clientWidth){ result.push('double image gutters'); break; }
        const box=el.getBoundingClientRect();
        if(Math.abs(box.height-box.width*el.naturalHeight/el.naturalWidth)>1.5) { result.push('image ratio'); break; }
       }

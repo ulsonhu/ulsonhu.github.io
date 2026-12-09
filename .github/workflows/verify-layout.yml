@@ -10,7 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
     timeout-minutes: 15
     env:
       ENGINE: ${{ matrix.browser }}
@@ -21,7 +22,6 @@ jobs:
           ref: 4c6f9a6f5e7f5e19b13cac7d3984ad1f590abf5a
           path: public
       - run: npm install --no-save playwright@1.56.1 mathjax@3.2.2
-      - run: npx playwright install --with-deps "$ENGINE"
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory public > /tmp/blog-http.log 2>&1 &
           node responsive-check.cjs

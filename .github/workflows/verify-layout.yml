@@ -24,4 +24,4 @@ jobs:
       - run: npm install --no-save playwright@1.56.1 mathjax@3.2.2
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory public > /tmp/blog-http.log 2>&1 &
-          node responsive-check.cjs
+          su -s /bin/sh pwuser -c "ENGINE=$ENGINE node responsive-check.cjs"

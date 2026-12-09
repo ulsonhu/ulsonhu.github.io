@@ -195,6 +195,13 @@ a:hover { color: var(--color-link-hover); }
   overflow-x: auto;
 }
 
+.post-content mjx-container[jax="CHTML"]:not([display="true"]) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
 /* MathJax display math: allow horizontal scroll for long formulas */
 .post-content mjx-container[jax="CHTML"][display="true"] {
   overflow-x: auto;

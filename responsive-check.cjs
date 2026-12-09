@@ -2,6 +2,9 @@ const { chromium, firefox, webkit } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 const pages = ['/', '/page/5/', '/about/', '/archives/', '/categories/', '/categories/数学/', '/tags/', '/posts/site-rebuild-ai/', '/SAS基础学习篇(一).html', '/HMM-隐马尔可夫模型.html', '/404.html'];
+for(const file of fs.readdirSync('public')) {
+ if(file.endsWith('.html') && !['index.html','404.html'].includes(file) && !pages.includes('/'+file)) pages.push('/'+file);
+}
 const sizes = [[320,568],[390,844],[568,320],[768,1024],[1024,768],[1440,900],[1920,1080]];
 (async () => {
  const engine = process.env.ENGINE;
@@ -25,7 +28,10 @@ const sizes = [[320,568],[390,844],[568,320],[768,1024],[1024,768],[1440,900],[1
     const problems = await page.evaluate(() => {
      const result=[];
      const w=document.documentElement.clientWidth;
-     if(document.documentElement.scrollWidth>w+1) result.push('page overflow '+document.documentElement.scrollWidth+'/'+w);
+     if(document.documentElement.scrollWidth>w+1) {
+      const outside=[...document.querySelectorAll('article *')].filter(el=>el.getBoundingClientRect().right>w+1).slice(0,5).map(el=>el.tagName+'.'+el.className).join('|');
+      result.push('page overflow '+document.documentElement.scrollWidth+'/'+w+' '+outside);
+     }
      const visible = el=>el.getBoundingClientRect().width>0;
      const pagination=[...document.querySelectorAll('.pagination a,.pagination span')];
      if(pagination.some(a=>a.getBoundingClientRect().left<-.5||a.getBoundingClientRect().right>w+1)) result.push('pagination clipped');

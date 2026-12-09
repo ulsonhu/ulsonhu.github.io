@@ -37,6 +37,7 @@ a:hover { color: var(--color-link-hover); }
   align-items: baseline;
   justify-content: space-between;
 }
+.site-nav { min-width: 0; max-width: 100%; }
 .site-title a {
   font-size: 2.5rem;
   font-weight: bold;
@@ -49,6 +50,8 @@ a:hover { color: var(--color-link-hover); }
   margin-top: 2px;
 }
 .site-nav ul {
+  column-gap: 18px;
+  row-gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -56,7 +59,7 @@ a:hover { color: var(--color-link-hover); }
   flex-wrap: wrap;
 }
 .site-nav li {
-  padding: 2px 0 2px 18px;
+  padding: 2px 0;
   text-transform: uppercase;
   font-size: 1.4rem;
 }
@@ -71,6 +74,7 @@ a:hover { color: var(--color-link-hover); }
   padding: 0 0 40px;
   text-align: justify;
   hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .post-header {
@@ -124,6 +128,7 @@ a:hover { color: var(--color-link-hover); }
 
 .post-content img {
   display: block;
+  height: auto;
   max-width: calc(100% - 2 * var(--margin-mobile));
   margin: 20px auto;
 }
@@ -185,6 +190,11 @@ a:hover { color: var(--color-link-hover); }
   margin: 30px var(--margin-mobile);
 }
 
+.post-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 /* MathJax display math: allow horizontal scroll for long formulas */
 .post-content mjx-container[jax="CHTML"][display="true"] {
   overflow-x: auto;
@@ -213,7 +223,7 @@ a:hover { color: var(--color-link-hover); }
   justify-content: space-between;
   gap: 20px;
 }
-.post-nav a { max-width: 48%; }
+.post-nav > span { flex: 0 1 auto; max-width: 48%; min-width: 0; }
 
 /* ---------- intro / list / archive ---------- */
 .intro-card p { margin-left: var(--margin-mobile); margin-right: var(--margin-mobile); }
@@ -230,7 +240,9 @@ a:hover { color: var(--color-link-hover); }
   gap: 14px;
   align-items: baseline;
 }
+.archive-item a { min-width: 0; }
 .archive-item time {
+  flex: none;
   color: var(--color-meta);
   font-size: 85%;
   white-space: nowrap;
@@ -246,6 +258,8 @@ a:hover { color: var(--color-link-hover); }
   margin: 20px;
 }
 .pagination {
+  flex-wrap: wrap;
+  padding-inline: var(--margin-mobile);
   max-width: 960px;
   margin: 0 auto 40px;
   display: flex;
@@ -254,6 +268,7 @@ a:hover { color: var(--color-link-hover); }
   font-size: 1.4rem;
 }
 .pagination a, .pagination span {
+  white-space: nowrap;
   padding: 4px 12px;
   border: 1px solid var(--color-border);
   background: #fff;
@@ -348,4 +363,10 @@ a:hover { color: var(--color-link-hover); }
   width: 260px;
   max-width: 100%;
   height: 36px;
+}
+
+@media (max-width: 549px) {
+  .about-scene audio { width: 100%; }
+  .page-header { column-gap: 12px; row-gap: 4px; }
+  .site-nav ul { column-gap: 12px; }
 }

@@ -321,3 +321,31 @@ a:hover { color: var(--color-link-hover); }
   .intro-card p { margin-left: var(--margin-desktop); margin-right: var(--margin-desktop); }
   .terms-cloud { padding: 20px var(--margin-desktop) 10px; }
 }
+
+/* About page illustration and listening companion */
+.about-scene {
+  margin: 0 clamp(16px, 4vw, 42px) 2.4rem;
+}
+.post-content .about-scene img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+.about-scene figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid #d9cfc0;
+  color: #63554b;
+  font-size: 1.4rem;
+}
+.about-scene audio {
+  width: 260px;
+  max-width: 100%;
+  height: 36px;
+}
